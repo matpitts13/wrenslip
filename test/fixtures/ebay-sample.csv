@@ -1,0 +1,9 @@
+
+Sales Record Number,Order Number,Buyer Username,Buyer Name,Buyer Email,Buyer Note,Buyer Address 1,Buyer Address 2,Buyer City,Buyer State,Buyer Zip,Buyer Country,Ship To Name,Ship To Phone,Ship To Address 1,Ship To Address 2,Ship To City,Ship To State,Ship To Zip,Ship To Country,Item Number,Item Title,Custom Label,Quantity,Sold For,Shipping And Handling,Total Price,Sale Date,Ship By Date,Tracking Number,Variation Details
+1042,12-10001-00001,collector_dan,Dan Example,dan@example.com,,9 Buyer Lane,,Dayton,OH,45402,United States,Dan Example,,9 Buyer Lane,,Dayton,OH,45402,United States,,,,,,,$47.50,Nov-18-26,Nov-20-26,,
+1042,12-10001-00001,collector_dan,,,,,,,,,,,,,,,,,,256000000001,Vintage Brass Compass - Working,VB-COMP-01,1,$35.00,,,,,,
+1042,12-10001-00001,collector_dan,,,,,,,,,,,,,,,,,,256000000002,Leather Compass Pouch,LP-02,1,$7.50,,,,,,Color: Brown
+1043,12-10002-00002,gift_for_mom,Pat Sender,pat@example.com,It's a gift - no prices please,5 Sender Ct,,Austin,TX,78701,United States,Lee Receiver,,77 Receiver Ave,Unit B,Portland,ME,04101,United States,256000000003,Set of 4 Enamel Pins,PIN-SET4,2,$18.00,$4.00,$40.00,Nov-18-26,Nov-21-26,,Style: Birds
+
+3 record(s) downloaded,from Nov-17-26 to Nov-20-26
+Seller ID : sampleseller

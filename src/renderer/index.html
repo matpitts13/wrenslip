@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Wrenslip</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="7" rx="1" /></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M12 11v6" /><path d="m9 14 3 3 3-3" /></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4" /><path d="m7 9 5-5 5 5" /><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" /></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-5-5L5 21" /></symbol>
+    </svg>
+
+    <div class="app" id="app">
+      <header class="bar">
+        <h1 class="brand"><img class="brand-icon" src="icon.svg" alt="" width="36" height="36" />Wrenslip</h1>
+        <div class="bar-actions">
+          <button type="button" class="link-btn feedback-btn" popovertarget="feedback-menu">Feedback</button>
+          <div class="menu" id="feedback-menu" popover>
+            <button type="button" class="menu-item" data-feedback="bug">Report a problem</button>
+            <button type="button" class="menu-item" data-feedback="feedback">Send feedback</button>
+          </div>
+          <button type="button" class="btn" id="save" disabled title="Ctrl+S"><svg class="icon" aria-hidden="true"><use href="#i-save" /></svg>Save PDF</button>
+          <button type="button" class="btn btn-primary" id="print" disabled title="Ctrl+P"><svg class="icon" aria-hidden="true"><use href="#i-printer" /></svg>Print slips</button>
+        </div>
+      </header>
+
+      <aside class="side" aria-label="Orders and settings">
+        <div class="drop" id="drop">
+          <svg class="drop-icon" aria-hidden="true"><use href="#i-upload" /></svg>
+          <p class="drop-title" id="drop-title">Drop your order export here</p>
+          <p class="drop-sub" id="drop-sub">A CSV file from TikTok Shop, Etsy, eBay, Shopify or anywhere else.</p>
+          <button type="button" class="btn" id="browse" title="Ctrl+O">Choose file…</button>
+          <input type="file" id="file" class="visually-hidden" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" tabindex="-1" aria-label="Order export file" />
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <details class="group" id="columns-box" hidden>
+          <summary class="group-title">Columns <span class="pill" id="columns-pill"></span></summary>
+          <p class="hint">Each part of the slip comes from one column of your file. Wrenslip picked the ones it recognised; change any of them here. It remembers your choices for files like this one.</p>
+          <div id="fields"></div>
+        </details>
+
+        <details class="group" id="extras-box" hidden>
+          <summary class="group-title">More columns on each item</summary>
+          <p class="hint">Tick any other column to print it next to each item.</p>
+          <div class="checks" id="extras"></div>
+        </details>
+
+        <section class="group" aria-labelledby="g-slip">
+          <h2 class="group-title" id="g-slip">Slip</h2>
+          <label class="stack"><span class="row-label">Print on</span><select id="layout"></select></label>
+          <label class="stack"><span class="row-label">Shop name</span><input type="text" id="shop" maxlength="80" placeholder="Your shop name" /></label>
+          <label class="stack"><span class="row-label">Message at the bottom</span><textarea id="message" rows="3" maxlength="300"></textarea></label>
+          <div class="art-row">
+            <button type="button" class="btn" id="logo-pick"><svg class="icon" aria-hidden="true"><use href="#i-image" /></svg><span>Add logo…</span></button>
+            <button type="button" class="link-btn" id="logo-remove" hidden>Remove logo</button>
+            <input type="file" id="logo-file" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" tabindex="-1" aria-label="Logo picture" />
+          </div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="show-address" checked /> Ship-to address</label>
+            <label class="check"><input type="checkbox" id="show-date" checked /> Order date</label>
+            <label class="check"><input type="checkbox" id="show-sku" checked /> SKU</label>
+            <label class="check"><input type="checkbox" id="show-note" checked /> Note from buyer</label>
+          </div>
+        </section>
+
+        <section class="group" id="orders-box" aria-labelledby="g-orders" hidden>
+          <div class="list-head">
+            <h2 class="group-title" id="g-orders">Orders</h2>
+            <span><button type="button" class="link-btn" id="all">All</button><button type="button" class="link-btn" id="none">None</button></span>
+          </div>
+          <ul class="list orders" id="orders"></ul>
+        </section>
+      </aside>
+
+      <main class="preview" id="preview" aria-label="Print preview">
+        <p class="summary" id="summary">Choose an order export to see your packing slips here.</p>
+        <div class="pages" id="pages"></div>
+      </main>
+    </div>
+
+    <div class="drag-veil" id="veil" hidden><p>Drop to load your orders</p></div>
+    <div class="print-root" id="print-root" aria-hidden="true"></div>
+  </body>
+</html>

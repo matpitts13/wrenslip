@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wrenslip.ravenburst.com/sitemap.xml

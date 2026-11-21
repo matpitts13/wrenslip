@@ -1,0 +1,56 @@
+{
+  "name": "wrenslip",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A free desktop app that turns a TikTok Shop, Etsy, eBay or any other order export (CSV) into printable packing slips.",
+  "license": "MIT",
+  "author": "Matthew Pitts",
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "smoke": "node scripts/start.js --smoke",
+    "test": "vitest run",
+    "icon": "node scripts/build-icon.cjs",
+    "dist": "electron-builder --win --publish never"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "vitest": "5.1.1"
+  },
+  "build": {
+    "appId": "app.flockton.wrenslip",
+    "productName": "Wrenslip",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Wrenslip",
+      "artifactName": "Wrenslip-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Wrenslip-Portable.${ext}"
+    }
+  }
+}
